@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grevo | the living light</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            /* Tema Warna Microalgae */
+            --primary-green: #56ab2f; 
+            --gradient-green: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            --accent-green: #a8e063;
+            --dark-text: #334155;
+            --light-text: #64748b;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(86, 171, 47, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+        body {
+            color: var(--dark-text);
+            background-color: #fcfdfc;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY & UTILITIES --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .text-center { text-align: center; }
+        .section-padding { padding: 90px 0; }
+        
+        /* Branding Grevo (Lowercase style) */
+        .brand-name {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-transform: lowercase; /* Memaksa huruf kecil */
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 25px; color: #1e293b; font-weight: 600; }
+        h2 { font-size: 2.2rem; margin-bottom: 15px; color: #1e293b; font-weight: 600; }
+        h3 { font-size: 1.5rem; margin-bottom: 10px; color: #1e293b; font-weight: 600; }
+        p { font-size: 1.1rem; color: var(--light-text); margin-bottom: 25px; font-weight: 300; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: #1e293b; /* Warna gelap untuk kontras dengan hijau */
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--primary-green); box-shadow: 0 10px 25px rgba(86, 171, 47, 0.4); }
+        
+        .btn-outline {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            background: transparent;
+        }
+        .btn-outline:hover { background: var(--primary-green); color: white; }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            padding: 20px 0;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { 
+            font-size: 2rem; 
+            color: var(--primary-green); 
+        }
+        .nav-links a { margin-left: 35px; text-decoration: none; color: var(--dark-text); font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary-green); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-green);
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px; /* Space for fixed nav */
+        }
+        
+        /* Abstrak Background Shapes */
+        .bg-shape {
+            position: absolute;
+            background: radial-gradient(circle, rgba(168, 224, 99, 0.3) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .shape-1 { width: 600px; height: 600px; top: -100px; right: -100px; }
+        .shape-2 { width: 400px; height: 400px; bottom: 0; left: -100px; }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .tagline {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-img-box {
+            position: relative;
+            height: 550px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+        
+        /* --- FEATURES / HOW IT WORKS --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .feature-item {
+            padding: 30px;
+            background: white;
+            border-radius: 24px;
+            transition: 0.3s;
+            border: 1px solid #f1f5f9;
+        }
+        .feature-item:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: transparent; }
+        .icon-box {
+            width: 60px; height: 60px;
+            background: #f0fdf4;
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        /* --- PRODUCT CARD (B2C) --- */
+        .product-section { background: white; }
+        .product-wrapper {
+            background: #f8fafc;
+            border-radius: 40px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .prod-image {
+            background: #e2e8f0;
+            min-height: 400px;
+            display: flex; align-items: center; justify-content: center; color: #94a3b8;
+        }
+        .prod-details { padding: 60px; }
+        .price { font-size: 2rem; color: var(--primary-green); font-weight: 600; display: block; margin: 15px 0 25px 0; }
+        .check-list li {
+            list-style: none;
+            margin-bottom: 12px;
+            display: flex; align-items: center;
+            font-size: 0.95rem;
+        }
+        .check-list li span { color: var(--primary-green); margin-right: 12px; font-weight: bold; }
+
+        /* --- SUBSCRIPTION (Recurring) --- */
+        .sub-section { background: #f0fdf4; text-align: center; }
+        .sub-card {
+            background: white;
+            max-width: 600px;
+            margin: 40px auto 0;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid #dcfce7;
+        }
+
+        /* --- B2B SECTION --- */
+        .b2b-section { padding-top: 50px; padding-bottom: 100px; }
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .use-case {
+            height: 200px;
+            background: #334155;
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: 0.3s;
+        }
+        .use-case:hover { background: var(--primary-green); }
+
+        /* --- FOOTER --- */
+        footer { background: #1e293b; color: #94a3b8; padding: 70px 0 30px; }
+        .footer-content { display: flex; justify-content: space-between; margin-bottom: 50px; }
+        .footer-logo { color: white; font-size: 2rem; margin-bottom: 20px; display: block; }
+        .footer-links h4 { color: white; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { text-decoration: none; color: #94a3b8; transition: 0.2s; }
+        .footer-links a:hover { color: white; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-img-box { display: none; }
+            .feature-grid, .product-wrapper, .use-case-grid, .footer-content { grid-template-columns: 1fr; display: block; }
+            .product-wrapper { display: flex; flex-direction: column; }
+            .prod-image { height: 250px; }
+            .nav-links { display: none; }
+            .footer-content > div { margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo brand-name">grevo.</div>
+            <div class="nav-links">
+                <a href="#about">teknologi</a>
+                <a href="#product">produk</a>
+                <a href="#refill">refill</a>
+                <a href="#business">bisnis</a>
+            </div>
+            <a href="#product" class="btn btn-primary">beli sekarang</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="tagline">Bio-Living Technology</span>
+                <h1>napas lebih lega,<br>tidur lebih nyenyak.</h1>
+                <p><strong>grevo</strong> mengubah karbon dioksida menjadi oksigen murni menggunakan kekuatan mikroalga, dikemas dalam desain lampu yang estetik.</p>
+                <div style="margin-top: 35px;">
+                    <a href="#product" class="btn btn-primary">pesan grevo</a>
+                    <a href="#about" class="btn btn-outline" style="margin-left: 15px;">lihat cara kerja</a>
+                </div>
+            </div>
+            <div class="hero-img-box">
+                <div class="text-center">
+                    <span style="font-size: 5rem;">🌱 + 💡</span>
+                    <p style="margin-top: 20px; font-weight: 500;">[Visual 3D Lampu grevo]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="text-center" style="max-width: 700px; margin: 0 auto 50px;">
+                <h2>kenapa harus grevo?</h2>
+                <p>Tanaman hias biasa saja tidak cukup. Anda butuh bio-reaktor mini yang bekerja aktif membersihkan udara.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon-box">🧬</div>
+                    <h3>dual function</h3>
+                    <p>Lampu tidur <em>ambient</em> yang menenangkan sekaligus <em>air purifier</em> alami.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">🍃</div>
+                    <h3>carbon capture</h3>
+                    <p>Menyerap CO2 dan melepaskan O2 lebih efektif dibanding tanaman lidah mertua.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">💧</div>
+                    <h3>easy maintenance</h3>
+                    <p>Dirancang agar alga tahan lama. Cukup ganti nutrisi sebulan sekali.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="product" class="section-padding product-section">
+        <div class="container">
+            <div class="product-wrapper">
+                <div class="prod-image">
+                    [Gambar Produk grevo Gen 1]
+                </div>
+                <div class="prod-details">
+                    <h2 class="brand-name" style="font-size: 2.5rem; margin-bottom: 5px;">grevo gen-1</h2>
+                    <p style="margin-bottom: 5px;">Microalgae Air Purifier Lamp</p>
+                    <span class="price">Rp 799.000</span>
+                    
+                    <ul class="check-list">
+                        <li><span>✓</span> Tabung Kaca Borosilikat Premium</li>
+                        <li><span>✓</span> Bibit Mikroalga <em>Spirulina sp.</em></li>
+                        <li><span>✓</span> LED Grow-Light (Hemat Energi)</li>
+                        <li><span>✓</span> Garansi Ganti Baru (Pecah saat kirim)</li>
+                    </ul>
+
+                    <div style="margin-top: 30px;">
+                        <button class="btn btn-primary" style="width: 100%;">tambah ke keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="refill" class="section-padding sub-section">
+        <div class="container">
+            <h2>jangan biarkan algamu lapar.</h2>
+            <p>Berlangganan nutrisi mikroalga agar udaramu tetap bersih setiap hari.</p>
+            
+            <div class="sub-card">
+                <h3 class="brand-name" style="font-size: 1.8rem;">grevo care.</h3>
+                <p style="margin: 15px 0 25px;">Paket langganan nutrisi bulanan. Dikirim otomatis ke pintu rumah Anda.</p>
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-green); margin-bottom: 25px;">
+                    Rp 49rb <span style="font-size: 1rem; color: var(--light-text); font-weight: 400;">/ bulan</span>
+                </div>
+                <button class="btn btn-outline">mulai berlangganan</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="business" class="section-padding b2b-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>solusi untuk ruang publik</h2>
+                <p>Hadirkan udara segar dan estetika futuristik di tempat bisnis Anda.</p>
+            </div>
+            <div class="use-case-grid">
+                <div class="use-case">
+                    <h4>Wellness Room</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Ideal untuk ruang kantor & meeting room.</p>
+                </div>
+                <div class="use-case">
+                    <h4>Eco-Cafe Decor</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Dekorasi hidup yang menarik perhatian pelanggan.</p>
+                </div>
+                <div class="use-case">
+                    <h4>Hotel & Spa</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Tingkatkan relaksasi tamu dengan udara bersih.</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="#" style="color: var(--dark-text); font-weight: 600;">Hubungi Tim B2B Kami →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div style="flex: 2; padding-right: 50px;">
+                    <a href="#" class="footer-logo brand-name">grevo.</a>
+                    <p style="color: #64748b;">Teknologi pemurnian udara berbasis biologi untuk masa depan yang lebih hijau dan sehat.</p>
+                </div>
+                <div class="footer-links" style="flex: 1;">
+                    <h4>menu</h4>
+                    <ul>
+                        <li><a href="#">beranda</a></li>
+                        <li><a href="#">produk</a></li>
+                        <li><a href="#">tentang kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links" style="flex: 1;">
+                    <h4>sosial</h4>
+                    <ul>
+                        <li><a href="#">instagram</a></li>
+                        <li><a href="#">tiktok</a></li>
+                        <li><a href="#">linkedin</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center" style="border-top: 1px solid #334155; padding-top: 30px; font-size: 0.85rem; color: #64748b;">
+                &copy; 2025 grevo indonesia. hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
